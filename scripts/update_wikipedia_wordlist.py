@@ -24,6 +24,10 @@ WIKIPEDIA_DUMP_URL = (
     "https://dumps.wikimedia.org/guwiki/latest/"
     "guwiki-latest-pages-articles-multistream.xml.bz2"
 )
+USER_AGENT = (
+    "gu-wordlist-updater/1.0 (https://github.com/kartikm/gu-wordlist; "
+    "Python-urllib)"
+)
 
 # Gujarati Unicode collation weights
 GUJARATI_ORDER = (
@@ -59,6 +63,10 @@ def download_dump(url, destination_path):
         sys.stdout.flush()
 
     destination_path.parent.mkdir(parents=True, exist_ok=True)
+    # Wikimedia rejects the default Python-urllib User-Agent with HTTP 403
+    opener = urllib.request.build_opener()
+    opener.addheaders = [("User-Agent", USER_AGENT)]
+    urllib.request.install_opener(opener)
     urllib.request.urlretrieve(url, destination_path, reporthook=progress_callback)
     print("\nDownload complete.")
 
