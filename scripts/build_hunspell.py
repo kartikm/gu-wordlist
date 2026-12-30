@@ -95,10 +95,11 @@ VALID = re.compile('[અ-ઔક-હળ][઀-૿]*[^્ઃ]')
 
 # Sign sequences that cannot occur in correctly encoded Gujarati: two vowel
 # signs in a row (કાર્યાેત્તર), a sign after a virama (ટે્રઇન, વચ્ચ્ે), a vowel
-# sign after anusvara (આવતંું), a virama after a vowel sign, a doubled anusvara.
+# sign after anusvara (આવતંું), a virama after a vowel sign, a doubled anusvara,
+# a ર with a virama on both sides before any letter but ય (વલ્ર્ડ for વર્લ્ડ).
 # Mostly left over from converting old non-Unicode fonts.
 _M, _V, _A = '\u0ABE-\u0ACC\u0AE2\u0AE3', '\u0ACD', '\u0A81-\u0A83'
-MALFORMED = re.compile(f'[{_M}][{_M}]|{_V}[{_M}{_A}{_V}]|[{_A}][{_M}{_V}]|[{_M}]{_V}|\u0A82\u0A82')
+MALFORMED = re.compile(f'[{_M}][{_M}]|{_V}[{_M}{_A}{_V}]|[{_A}][{_M}{_V}]|[{_M}]{_V}|\u0A82\u0A82|{_V}ર{_V}[ક-મર-હ]')
 MALFORMED_OK = {'રૂા'}   # standard abbreviation of રૂપિયા
 
 
