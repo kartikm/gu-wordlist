@@ -1,13 +1,13 @@
 gu-wordlist
 ===========
 
-Gujarati wordlist which is base of aspell-gu dictionary.
+Gujarati wordlist which is the base of the aspell-gu dictionary: https://github.com/kartikm/aspell-gu
 
-gu-wordlist.txt: Gujarati words collection from various sources.
+gu-wordlist.txt: Gujarati word collection from various sources.
 
 gu_IN.aff, gu_IN.dic: Hunspell dictionary generated from gu-wordlist.txt and wikipedia-frequency.tsv by scripts/build_hunspell.py (see below).
 
-wikipedia-wordlist.txt: Words dumped from Gujarati wikipedia <http://dumps.wikimedia.org/backup-index.html>
+wikipedia-wordlist.txt: Words dumped from Gujarati Wikipedia <http://dumps.wikimedia.org/backup-index.html>
 
 wikipedia-frequency.tsv: How often each word occurs in Gujarati Wikipedia (word, TAB, count; words seen at least twice).
 
